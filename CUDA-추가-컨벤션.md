@@ -30,7 +30,7 @@ __global__ void __foo(int* arr, size_t count) {
     // do something with device memory.
 }
 
-// 호스트 메모리르 받아 이를 디바이스로 복사. (X)
+// 호스트 메모리를 받아 이를 디바이스로 복사. (X)
 __global__ void foo(thrust::host_vector<int>& h_vec) {
     thrust::host_vector<int> d_vec(h_vec);
     __foo<<<1, 1>>>(thrust::raw_pointer_cast(d_vec.data(), d_vec.size()));
